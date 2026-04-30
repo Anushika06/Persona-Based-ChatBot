@@ -78,4 +78,4 @@ A premium, full-stack AI chatbot featuring three Scaler/InterviewBit personaliti
 ---
 
 ## 🌐 Deployment Link
-*Placeholder for live deployment link (e.g., Vercel for Frontend / Render for Backend)*
+[Live Demo](https://persona-based-chat-5h0ybfaxg-anushikas-projects-e657cf47.vercel.app/)
