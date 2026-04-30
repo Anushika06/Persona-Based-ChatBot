@@ -1,5 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import './index.css';
+import anshumanImg from './assets/anshuman.jpg';
+import abhimanyuImg from './assets/abhimanyu.png';
+import kshitijImg from './assets/kshitij.jpg';
+
+const personaImages = {
+  anshuman: anshumanImg,
+  abhimanyu: abhimanyuImg,
+  kshitij: kshitijImg
+};
 
 const API_BASE = 'http://localhost:3001';
 
@@ -133,8 +142,8 @@ export default function App() {
               className={`persona-card ${currentPersonaKey === key ? 'active' : ''}`}
               onClick={() => handlePersonaSelect(key)}
             >
-              <div className="avatar" style={{ background: data.gradient }}>
-                {data.avatar}
+              <div className="avatar-wrapper">
+                <img src={personaImages[key]} className="avatar-img" alt={data.name} />
               </div>
               <div className="persona-info">
                 <h3>{data.name}</h3>
@@ -151,8 +160,8 @@ export default function App() {
           <>
             <header className="chat-header">
               <div className="header-persona">
-                <div className="avatar" style={{ background: activePersona.gradient }}>
-                  {activePersona.avatar}
+                <div className="avatar-wrapper">
+                  <img src={personaImages[currentPersonaKey]} className="avatar-img" alt={activePersona.name} />
                 </div>
                 <div>
                   <h2>{activePersona.name}</h2>
@@ -165,31 +174,32 @@ export default function App() {
             </header>
 
             <div className="chat-container">
-              {messages.length === 0 ? (
-                <div className="welcome-screen">
-                  <h2>Ask {activePersona.name}</h2>
-                  <p>Select a suggestion below to start the conversation.</p>
-                  <div className="suggestion-chips">
-                    {activePersona.chips.map((chip, idx) => (
-                      <button
-                        key={idx}
-                        className="chip"
-                        onClick={() => sendMessage(chip)}
-                      >
-                        {chip}
-                      </button>
-                    ))}
+              <div className="chat-content">
+                {messages.length === 0 ? (
+                  <div className="welcome-screen">
+                    <h2>Ask {activePersona.name}</h2>
+                    <p>Select a suggestion below to start the conversation.</p>
+                    <div className="suggestion-chips">
+                      {activePersona.chips.map((chip, idx) => (
+                        <button
+                          key={idx}
+                          className="chip"
+                          onClick={() => sendMessage(chip)}
+                        >
+                          {chip}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <>
-                  {messages.map((msg, idx) => (
-                    <div key={idx} className={`message ${msg.role}`}>
-                      {msg.role === 'assistant' && (
-                        <div className="avatar" style={{ background: activePersona.gradient }}>
-                          {activePersona.avatar}
-                        </div>
-                      )}
+                ) : (
+                  <>
+                    {messages.map((msg, idx) => (
+                      <div key={idx} className={`message ${msg.role}`}>
+                        {msg.role === 'assistant' && (
+                          <div className="avatar-wrapper">
+                            <img src={personaImages[currentPersonaKey]} className="avatar-img" alt={activePersona.name} />
+                          </div>
+                        )}
                       
                       <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <div className="message-content">
@@ -222,28 +232,29 @@ export default function App() {
                     </div>
                   ))}
                   
-                  {isLoading && (
-                    <div className="message assistant">
-                      <div className="avatar" style={{ background: activePersona.gradient }}>
-                        {activePersona.avatar}
-                      </div>
-                      <div className="message-content">
-                        <div className="typing-indicator">
-                          <span></span><span></span><span></span>
+                    {isLoading && (
+                      <div className="message assistant">
+                        <div className="avatar-wrapper">
+                          <img src={personaImages[currentPersonaKey]} className="avatar-img" alt={activePersona.name} />
+                        </div>
+                        <div className="message-content">
+                          <div className="typing-indicator">
+                            <span></span><span></span><span></span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </>
-              )}
+                    )}
+                    <div ref={messagesEndRef} />
+                  </>
+                )}
+              </div>
             </div>
 
             <div className="input-area">
               <form onSubmit={handleSubmit} className="input-container">
                 <input
                   type="text"
-                  placeholder={`Message ${activePersona.name}...`}
+                  placeholder={`Ask ${activePersona.name} about...`}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   disabled={isLoading}
